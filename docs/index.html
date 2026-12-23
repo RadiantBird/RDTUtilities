@@ -9,6 +9,7 @@
     <script src="window.js" defer></script>
     <script src="clock.js" defer></script>
     <script src="calculator.js" defer></script>
+    <script src="memo.js" defer></script>
 </head>
 <body>
     <h1>Welcome to RDTUtilities!</h1>
@@ -39,6 +40,11 @@
     <button class="desktop-icon" data-target="calculator-window">
         <span class="desktop-icon-symbol">▦</span>
         <span>Calculator</span>
+    </button>
+
+    <button class="desktop-icon" data-target="memo-window">
+        <span class="desktop-icon-symbol">✎</span>
+        <span>Memo</span>
     </button>
 
     <div id="calculator-window" class="window closed">
@@ -94,6 +100,32 @@
         <div class="resize-handle" data-corner="e"></div>
     </div>
 
+    <div id="memo-window" class="window closed">
+        <div class="titlebar">
+            <span>Memo</span>
+            <button class="close-button" type="button">×</button>
+        </div>
+
+        <div class="content memo-content">
+            <textarea id="memo-text" class="memo-text" placeholder="Write a note..."></textarea>
+
+            <div class="memo-footer">
+                <span id="memo-status" class="memo-status"></span>
+                <button id="memo-clear" class="memo-clear" type="button">Clear</button>
+            </div>
+        </div>
+
+        <div class="resize-handle" data-corner="nw"></div>
+        <div class="resize-handle" data-corner="ne"></div>
+        <div class="resize-handle" data-corner="sw"></div>
+        <div class="resize-handle" data-corner="se"></div>
+
+        <div class="resize-handle" data-corner="n"></div>
+        <div class="resize-handle" data-corner="s"></div>
+        <div class="resize-handle" data-corner="w"></div>
+        <div class="resize-handle" data-corner="e"></div>
+    </div>
+
     <div class="taskbar">
         <span class="taskbar-logo">⊞</span>
 
@@ -103,6 +135,10 @@
 
         <button class="taskbar-app" data-target="calculator-window" title="Calculator">
             ▦
+        </button>
+
+        <button class="taskbar-app" data-target="memo-window" title="Memo">
+            ✎
         </button>
 
         <button class="taskbar-app" data-target="clock-window" title="Clock">

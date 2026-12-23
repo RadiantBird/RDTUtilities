@@ -171,7 +171,7 @@ document.querySelectorAll(".close-button").forEach((button) => {
         const panel = button.closest(".window");
 
         if (panel) {
-            panel.classList.remove("closed", "minimized");
+            panel.classList.add("closed");
         }
     });
 });
