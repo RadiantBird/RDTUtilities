@@ -10,6 +10,7 @@
     <script src="clock.js" defer></script>
     <script src="calculator.js" defer></script>
     <script src="memo.js" defer></script>
+    <script src="color-picker.js" defer></script>
 </head>
 <body>
     <h1>Welcome to RDTUtilities!</h1>
@@ -45,6 +46,11 @@
     <button class="desktop-icon" data-target="memo-window">
         <span class="desktop-icon-symbol">✎</span>
         <span>Memo</span>
+    </button>
+
+    <button class="desktop-icon" data-target="color-picker-window">
+        <span class="desktop-icon-symbol">◐</span>
+        <span>Color Picker</span>
     </button>
 
     <div id="calculator-window" class="window closed">
@@ -126,6 +132,50 @@
         <div class="resize-handle" data-corner="e"></div>
     </div>
 
+    <div id="color-picker-window" class="window closed">
+        <div class="titlebar">
+            <span>Color Picker</span>
+            <button class="close-button" type="button">×</button>
+        </div>
+
+        <div class="content color-picker-content">
+            <div class="color-picker-main">
+                <input id="color-input" class="color-input" type="color" value="#7db4eb">
+
+                <div class="color-values">
+                    <output id="color-hex" class="color-hex">#7DB4EB</output>
+                    <output id="color-rgb" class="color-rgb">rgb(125, 180, 235)</output>
+                </div>
+            </div>
+
+            <div class="color-presets">
+                <button class="color-preset" type="button" data-color="#7db4eb" style="background-color: #7db4eb" title="#7DB4EB"></button>
+                <button class="color-preset" type="button" data-color="#85ced1" style="background-color: #85ced1" title="#85CED1"></button>
+                <button class="color-preset" type="button" data-color="#5797c6" style="background-color: #5797c6" title="#5797C6"></button>
+                <button class="color-preset" type="button" data-color="#a9d7f0" style="background-color: #a9d7f0" title="#A9D7F0"></button>
+                <button class="color-preset" type="button" data-color="#7ec850" style="background-color: #7ec850" title="#7EC850"></button>
+                <button class="color-preset" type="button" data-color="#ffb347" style="background-color: #ffb347" title="#FFB347"></button>
+                <button class="color-preset" type="button" data-color="#ff7bac" style="background-color: #ff7bac" title="#FF7BAC"></button>
+                <button class="color-preset" type="button" data-color="#ffffff" style="background-color: #ffffff" title="#FFFFFF"></button>
+            </div>
+
+            <div class="color-footer">
+                <span id="color-status" class="color-status"></span>
+                <button id="color-copy" class="color-copy" type="button">Copy HEX</button>
+            </div>
+        </div>
+
+        <div class="resize-handle" data-corner="nw"></div>
+        <div class="resize-handle" data-corner="ne"></div>
+        <div class="resize-handle" data-corner="sw"></div>
+        <div class="resize-handle" data-corner="se"></div>
+
+        <div class="resize-handle" data-corner="n"></div>
+        <div class="resize-handle" data-corner="s"></div>
+        <div class="resize-handle" data-corner="w"></div>
+        <div class="resize-handle" data-corner="e"></div>
+    </div>
+
     <div class="taskbar">
         <span class="taskbar-logo">⊞</span>
 
@@ -139,6 +189,10 @@
 
         <button class="taskbar-app" data-target="memo-window" title="Memo">
             ✎
+        </button>
+
+        <button class="taskbar-app" data-target="color-picker-window" title="Color Picker">
+            ◐
         </button>
 
         <button class="taskbar-app" data-target="clock-window" title="Clock">
